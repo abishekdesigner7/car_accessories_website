@@ -1,5 +1,5 @@
 // ============================================================
-// THE CAR PLAZA — Backend Server
+// UNIQUE CAR ACCESSORIES — Backend Server
 // Node.js + Express + MongoDB + Nodemailer
 // ============================================================
 
@@ -35,7 +35,7 @@ app.use(cors({
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
-  message: { success: false, message: 'Too many requests, please try again later.' },
+  message: { success: false, message: 'Too many requests, please try again later.' }, // Unique Car Accessories
 });
 app.use('/api/', apiLimiter);
 
@@ -45,7 +45,7 @@ app.use('/api/reviews',  reviewRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'The Car Plaza API is running', timestamp: new Date().toISOString() });
+  res.json({ success: true, message: 'Unique Car Accessories API is running', timestamp: new Date().toISOString() });
 });
 
 // ===== SERVE FRONTEND (optional — for production) =====
@@ -69,6 +69,6 @@ const connectDB = async () => {
 // ===== START SERVER =====
 app.listen(PORT, async () => {
   await connectDB();
-  console.log(`The Car Plaza backend running on http://localhost:${PORT}`);
+  console.log(`Unique Car Accessories backend running on http://localhost:${PORT}`);
   console.log(`Health check: http://localhost:${PORT}/api/health`);
 });

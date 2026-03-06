@@ -195,8 +195,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch {
         // Fallback: WhatsApp
-        const msg = `Hi, I'm interested in car accessories.\nName: ${data.name}\nPhone: ${data.phone}\nCar: ${data.carModel}\nService: ${data.service}\nMessage: ${data.message}`;
-        window.open(`https://wa.me/910000000000?text=${encodeURIComponent(msg)}`, '_blank');
+        const msg = `Hi Unique Car Accessories, I'm interested in your services.\nName: ${data.name}\nPhone: ${data.phone}\nCar: ${data.carModel}\nService: ${data.service}\nMessage: ${data.message}`;
+        window.open(`https://wa.me/916366239811?text=${encodeURIComponent(msg)}`, '_blank');
         btn.disabled = false;
         btn.textContent = 'Send Enquiry';
       }
