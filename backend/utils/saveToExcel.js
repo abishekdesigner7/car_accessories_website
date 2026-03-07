@@ -23,31 +23,44 @@ const COLUMNS = [
 async function saveToExcel({ name, phone, email, carModel, service, message }) {
   const workbook = new ExcelJS.Workbook();
   let worksheet;
+  let existingRows = [];
 
-  // Load existing file or create new workbook
+  // Load existing data before recreating
   if (fs.existsSync(EXCEL_PATH)) {
-    await workbook.xlsx.readFile(EXCEL_PATH);
-    worksheet = workbook.getWorksheet('Enquiries');
+    const tempWb = new ExcelJS.Workbook();
+    await tempWb.xlsx.readFile(EXCEL_PATH);
+    const tempWs = tempWb.getWorksheet('Enquiries');
+    if (tempWs) {
+      tempWs.eachRow((row, i) => {
+        if (i > 1) existingRows.push(row.values.slice(1)); // skip header
+      });
+    }
   }
 
-  if (!worksheet) {
-    worksheet = workbook.addWorksheet('Enquiries');
-    worksheet.columns = COLUMNS;
+  // Always create fresh workbook to avoid ExcelJS stream corruption
+  worksheet = workbook.addWorksheet('Enquiries');
+  worksheet.columns = COLUMNS;
 
-    // Style header row
-    const headerRow = worksheet.getRow(1);
-    headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
-    headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE31E25' } };
-    headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
-    headerRow.height = 22;
-    headerRow.commit();
-  }
+  // Style header row
+  const headerRow = worksheet.getRow(1);
+  headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+  headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE31E25' } };
+  headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
+  headerRow.height = 22;
+  headerRow.commit();
 
-  // S.No = last data row index + 1 (row 1 is header)
-  const sno = worksheet.rowCount; // rowCount includes header
+  // Re-add existing rows
+  existingRows.forEach((vals, idx) => {
+    const r = worksheet.addRow(vals);
+    r.font = { color: { argb: 'FFE0E0E0' } };
+    if ((idx + 1) % 2 === 0) {
+      r.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1A1A1A' } };
+    }
+    r.commit();
+  });
 
-  const now = new Date();
-  const datetime = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  const sno = existingRows.length + 1;
+  const datetime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
   const newRow = worksheet.addRow({
     sno,
@@ -61,7 +74,6 @@ async function saveToExcel({ name, phone, email, carModel, service, message }) {
     status:   'New',
   });
 
-  // Zebra stripe
   if (sno % 2 === 0) {
     newRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1A1A1A' } };
   }

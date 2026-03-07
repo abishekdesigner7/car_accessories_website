@@ -699,11 +699,11 @@ ul { list-style: none; }
   border: 1px solid var(--border);
   border-radius: 50%;
   color: var(--white);
-  font-size: 18px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: var(--transition);
 }
+.slider-btn svg { display: block; }
 .slider-btn:hover { background: var(--red); border-color: var(--red); }
 .slider-dots { display: flex; gap: 8px; }
 .dot {

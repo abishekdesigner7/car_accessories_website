@@ -48,12 +48,11 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Unique Car Accessories API is running', timestamp: new Date().toISOString() });
 });
 
-// ===== SERVE FRONTEND (optional — for production) =====
-// Uncomment if you want to serve the static frontend from this server
-// app.use(express.static(path.join(__dirname, '../')));
-// app.get('*', (req, res) => {
-//   res.sendFile(path.join(__dirname, '../index.html'));
-// });
+// ===== SERVE FRONTEND =====
+app.use(express.static(path.join(__dirname, '../')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../index.html'));
+});
 
 // ===== MONGODB CONNECTION =====
 const connectDB = async () => {

@@ -64,12 +64,12 @@ const sendEnquiryEmail = async (enquiry) => {
   const customerMail = enquiry.email ? {
     from: `"The Car Plaza" <${process.env.EMAIL_USER}>`,
     to: enquiry.email,
-    subject: 'We received your enquiry — The Car Plaza, JC Road Bangalore',
+    subject: 'We received your enquiry — Unique Car Accessories, HSR Layout Bengaluru',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #e31e25; padding: 24px; border-radius: 8px 8px 0 0;">
           <h2 style="color: white; margin: 0;">The Car Plaza</h2>
-          <p style="color: rgba(255,255,255,0.8); margin: 4px 0 0;">JC Road, Bangalore</p>
+          <p style="color: rgba(255,255,255,0.8); margin: 4px 0 0;">HSR Layout, Bengaluru</p>
         </div>
         <div style="background: #1a1a1a; padding: 32px; border-radius: 0 0 8px 8px; color: #e8e8e8;">
           <p>Hi ${enquiry.name},</p>
@@ -81,7 +81,7 @@ const sendEnquiryEmail = async (enquiry) => {
           </div>
           <p>You can also reach us directly:</p>
           <p><a href="tel:08041249306" style="color:#e31e25;">080-41249306</a> &nbsp;|&nbsp; <a href="tel:08026703883" style="color:#e31e25;">080-26703883</a></p>
-          <p style="color:#888;font-size:12px;margin-top:32px;">2-AZ, Corporation Building, Opp. Corporation Parking, JC Road, Bangalore – 560002</p>
+          <p style="color:#888;font-size:12px;margin-top:32px;">24th Main Kere, near Somasandra Palya, Sector 2, HSR Layout, Bengaluru – 560102</p>
         </div>
       </div>
     `,
