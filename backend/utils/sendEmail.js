@@ -88,7 +88,11 @@ const sendEnquiryEmail = async (enquiry) => {
   } : null;
 
   await transporter.sendMail(ownerMail);
-  if (customerMail) await transporter.sendMail(customerMail);
+  console.log(`Email notification sent to ${process.env.EMAIL_TO}`);
+  if (customerMail) {
+    await transporter.sendMail(customerMail);
+    console.log(`Auto-reply sent to ${enquiry.email}`);
+  }
 };
 
 module.exports = { sendEnquiryEmail };

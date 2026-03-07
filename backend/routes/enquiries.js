@@ -17,13 +17,9 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Please enter a valid phone number.' });
     }
 
-    // Save to MongoDB
-    let saved = null;
-    try {
-      saved = await Enquiry.create({ name, phone, email, carModel, service, message });
-    } catch (dbErr) {
-      console.error('DB save error:', dbErr.message);
-    }
+    // Save to MongoDB (non-blocking — don't wait)
+    Enquiry.create({ name, phone, email, carModel, service, message })
+      .catch(dbErr => console.error('DB save error:', dbErr.message));
 
     // Save to Excel file
     try {
@@ -42,7 +38,6 @@ router.post('/', async (req, res) => {
     return res.status(201).json({
       success: true,
       message: 'Enquiry received! We will call you back shortly.',
-      id: saved?._id,
     });
 
   } catch (err) {
